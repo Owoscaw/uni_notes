@@ -91,4 +91,28 @@ Recalling our Killing vectors associated to the Schwarzschild metric, if $K^\mu$
 > For massive particles we typically choose $\lambda=\tau$ and this becomes:$$\Large \epsilon=-g_{\mu\nu}U^\mu U^\nu=+1$$
 > For massless particles, we move along null trajectories which always have:$$\Large \epsilon=0$$
 
-Recalling our effective potential:$$\Large V_\text{eff}(r)=\frac{1}{2}\epsilon-\epsilon\frac{GM}{r}+\frac{L^2}{2r^2}-\frac{GML^2}{r^3}$$
+Recalling our effective potential:$$\Large V_\text{eff}(r)=\frac{1}{2}\epsilon-\epsilon\frac{GM}{r}+\frac{L^2}{2r^2}-\frac{GML^2}{r^3}$$When this equals $\frac{1}{2}E^2$, we will get our singularity, so let us examine it's turning points:$$\Large \frac{dV}{dr}=0\implies\begin{aligned}
+\epsilon\frac{GM}{r^2}-\frac{L^2}{r^3}+\frac{3GML^2}{r^4}&=0\\
+\implies \epsilon GM r^2-L^2r+3GML^2&=0
+\end{aligned}$$The third term differentiates Newtonian gravity from general relativity. Orbits will be stable if they correspond to minima and unstable if they correspond to maxima. Bound orbits that are not circular oscillate around the radius of stable circular orbits.
+
+Sketching our potential,![[Black holes 2026-11-29 19.39.37.excalidraw]]Lower values of $L$, angular momentum, imply:
+> The (massless) photons getting closest to the Black hole are those on initial trajectories closest to the black hole.
+> The massive particles admit stable circular orbits at$$\Large r_c=\frac{L^2}{\epsilon GM}$$, as well as bound orbits that oscillate around this radius. Note in GR, there is an innermost circular orbit greater than or equal to $3GM$, any orbit falling inside this radius falls to $r=0$ (on geodesic paths). Note this formular carries with it the implication of no bound orbits for massless particles.
+
+We proceed in a similar way with our GR approach:
+> Taking $\epsilon=0$ we find:$$\Large\begin{aligned}
+-L^2r+3GML^2&=0\\
+\implies r_c&=3GM
+\end{aligned}$$That is, a photon can orbit forever in a circle at this radius. This is a maxima, and so is unstable to perturbation. 
+> For massive particles, we can find circular orbits at:$$\Large r_c=\frac{L^2\pm\sqrt{L^4-12G^2M^2L^2}}{2GM}$$There are different regimes here depending on the value of $L$:
+> > For Large $L$, we find two circular orbits, one stable and one unstable:$$\Large\begin{aligned}
+r_c&\to\frac{L^2\pm L^2(1-\frac{6G^2M^2}{L^2})}{2GM}\\
+&=\frac{L^2}{GM}\text{ or }3GM
+\end{aligned}$$
+> > In this limit, the stable orbit moves further away (with $L^2$) while the unstable one approaches $3GM$.
+> > For small $L$, both circular orbits come closer together and coincide when the discriminant vanishes:$$\Large\begin{aligned} L^4-12G^2M^2L^2&=0\\
+\implies L&=\sqrt{12}GM\\
+\implies r_c&=6GM\end{aligned}$$After this point, they disappear completely and $6GM$ is the smallest possible radius of a stable circular orbit in the Schwarzschild metric.
+
+We have found that the Schwarzschild solution has stable circular orbits for $r>6GM$ and unstable circular orbits for $3GM<r<6GM$. These are only the geodesics, an accelerating test particle can cross $r=3GM$ as long as it does not cross $r=2GM$.
