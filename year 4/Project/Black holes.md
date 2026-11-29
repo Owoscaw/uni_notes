@@ -69,4 +69,26 @@ _\text{using conservation laws }\frac{dr}{dt}\dot t&=-\left(1-\frac{2M}{r}\right
 \implies \frac{dr}{dt}&=-\left(1-\frac{2M}{r}\right)
 \end{aligned}$$We will see this is precisely the point where the event horizon of our black hole is. We will find this point by considering a ray of light ($\epsilon=0$ in effective potential equation) falling radially towards the center of the black hole. For this motion, there is no angular momentum ($\dot\phi=0$).
 
-We saw by considering the affine parametrisation, we could consider a solution dictated by the above ($r=r_0-R\tau$). This equation dictates that after enough proper time $\tau$ has passed, the light ray will pass through $r=2M$ without any blow-up. However in the $t$ parametrisation, the equations dictate that the light ray slows down as it approaches the horizon infinitely and we never see it cross. Observers sitting on the outside will never be able to send information inside the event horizon.
+We saw by considering the affine parametrisation, we could consider a solution dictated by the above ($r=r_0-R\tau$). This equation dictates that after enough proper time $\tau$ has passed, the light ray will pass through $r=2M$ without any blow-up. However in the $t$ parametrisation, the equations dictate that the light ray slows down as it approaches the horizon infinitely and we never see it cross. Observers sitting on the outside will never be able to send information inside the event horizon. That is:
+> For a distant observer, a ray of light will appear to slow down as it approaches $r=2GM$, taking infinite coordinate time $t\to\infty$ to reach the horizon:$$\Large \frac{dr}{dt}=-\left(1-\frac{2GM}{r}\right)\to0$$
+> An observer falling radially inward would cross $r=2GM$ in finite proper times $\tau$ without experiencing any infinite acceleration at the horizon.
+
+# Singularities:
+
+The Schwarzschild solution has coordinate singularities at $r=0,r=2GM$, suggesting a breakdown of the coordinate system embedding on our manifold. Either that or the manifold has an essential singularity (lets hope not). 
+
+This prompts the search for a condition that can characterise the breakdown of a geometry. A widely accepted condition is that curvature becomes infinite, measured by the [[Curvature#The Riemann curvature tensor|Riemann tensor]]. It is not trivial to say when this tensor becomes infinite (due to dependence on coordinate embedding), so we turn to constructing scalar quantities from curvature that will be coordinate independent. The simplest such scalar is the [[Curvature#Ricci tensor|Ricci scalar]] $R=g^{\mu\nu}R_{\mu\nu}$, however we can also construct higher order scalars:
+> $R^{\mu\nu}R_{\mu\nu}$
+> $R^{\mu\nu\rho\sigma}R_{\mu\nu\rho\sigma}$
+> $R_{\mu\nu\rho\sigma}R^{\rho\sigma\lambda\tau} R_{\lambda\tau}{}^{\mu\nu}$
+> $\dots$
+
+If any of these scalar go to infinity at some point, we regard such point as a singularity of the curvature. One should check such point is not just infinitely far way first, though! 
+
+We now have a sufficient condition for a point to be a singularity. We consider non-singular points to be well behaved in terms of its geodesics at the point. For the Schwarzschild metric, we calculate:$$\Large R^{\mu\nu\rho\sigma}R_{\mu\nu\rho\sigma}=\frac{48G^2M^2}{r^6}$$This convinces us $r=0$ is an essential singularity, however $r=2GM$ has been removed...
+
+Recalling our Killing vectors associated to the Schwarzschild metric, if $K^\mu$ is a Killing vector we have:$$\Large K_\mu \frac{dx^\mu}{d\lambda}=\text{constant}$$We also get another constant of motion from the [[year 4/Project/Geodesics#Geodesics|Geodesic equation]] and metric compatibility, implying $$\Large \epsilon=-g_{\mu\nu}\frac{dx^\mu}{d\lambda}\frac{dx^\nu}{d\lambda}$$is constant along the path:
+> For massive particles we typically choose $\lambda=\tau$ and this becomes:$$\Large \epsilon=-g_{\mu\nu}U^\mu U^\nu=+1$$
+> For massless particles, we move along null trajectories which always have:$$\Large \epsilon=0$$
+
+Recalling our effective potential:$$\Large V_\text{eff}(r)=\frac{1}{2}\epsilon-\epsilon\frac{GM}{r}+\frac{L^2}{2r^2}-\frac{GML^2}{r^3}$$
