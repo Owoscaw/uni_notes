@@ -47,4 +47,3 @@ _{\det M=\sqrt{-g}}\implies\delta\ln\sqrt{-g}&=-\frac{1}{2}g_{\mu\nu}\delta g^{\
 
 # [[year 4/Project/Geodesics#Symmetries and conservation laws|Stress-energy tensor]] revisted:
 
-
