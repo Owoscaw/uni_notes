@@ -43,3 +43,37 @@ ik_xH & ik_yH & -i\omega\end{pmatrix}\begin{pmatrix}\tilde u\\
 &=\left(\frac{gHk_x}{\omega},\frac{gHk_y}{\omega}\right)=\frac{gH}{\pm\sqrt{f^2+gH(k_x^2+k_y^2)}}\underline{k}\\
 \frac{|\underline{c}_g|}{|\underline{c}_p|}&=\frac{gH/\omega}{\omega/|\underline{k}|^2}=\frac{gH|\underline{k}|^2}{\omega^2}=\frac{gH(k_x^2+k_y^2)}{f^2+gH(k_x^2+k_y^2)}=\frac{\mathcal{L}_d^2(k_x^2+k_y^2)}{1+\mathcal{L}_d^2(k_x^2+k_y^2)}
 \end{aligned}$$
+# Inertia-gravity waves:
+
+Now let us consider wave dynamics in the full [[Stratification#Boussinesq equations|Boussinesq]] system, we will find what we call inertia-gravity waves associated with the two restoring effects we saw earlier; buoyancy and Coriolis force. We follow a similar argument to justify linearising the Boussinesq equation for fast-timescale motion. We also consider small disturbances propagating in a fluid initially at rest, neglecting quadratic nonlinear terms. In the hydrostatic Boussinesq approximation, the linear equations are$$\Large\begin{aligned}
+\frac{\partial \underline{v}}{\partial t}+\underline{f}\times\underline{v}&=-\frac{1}{\rho_0}\underline{\nabla}_Hp\\
+b&=\frac{1}{\rho_0}\frac{\partial p}{\partial z}\\
+\underline{\nabla}_H\cdot\underline{v}+\frac{\partial w}{\partial z}&=0\\
+\frac{\partial b}{\partial t}+N^2w&=0
+\end{aligned}$$where $b$ is buoyancy, $N$ is buoyancy frequency, and $w$ is vertical velocity.
+
+Using a plane-wave ansatz$$\Large\begin{aligned}
+u=\tilde u e^{i(\underline{k}\cdot\underline{x}-\omega t)},\,\,v&=\tilde ve^{i(\underline{k}\cdot \underline{x}-\omega t)},\,\,w=\tilde we^{i(\underline{k}\cdot\underline{x}-\omega t)}\\
+b=\tilde be^{i(\underline{k}\cdot\underline{x}-\omega t)}&,\,\,p=\tilde p e^{i(\underline{k}\cdot \underline{x}-\omega t)}
+\end{aligned}$$we find our dispersion relation(s):$$\Large\begin{aligned}
+-i\omega\tilde u-f\tilde v&=-\frac{1}{\rho_0}ik_x\tilde p\\
+-i\omega\tilde v+f\tilde u&=-\frac{1}{\rho_0}ik_y\tilde p\\
+\tilde b&=\frac{1}{\rho_0}ik_z\tilde p\\
+ik_x\tilde u+ik_y\tilde v+ik_z\tilde w&=0\\
+-i\omega\tilde b+N^2\tilde w&=0\\
+\implies\begin{pmatrix}-i \omega & -f & \frac{k_x}{k_z}\\
+f & -i\omega & \frac{k_y}{k_z}\\
+-N^2\frac{k_x}{k_z} & -N^2\frac{k_y}{k_z} & -i\omega\end{pmatrix}\begin{pmatrix}\tilde u\\
+\tilde v\\
+\tilde b\end{pmatrix}&=0
+\end{aligned}$$Where we eliminated $\tilde p$ and $\tilde w$. We now find our singular dispersion relation from the characteristic equation of the matrix:$$\begin{aligned}
+\begin{vmatrix}-i \omega & -f & \frac{k_x}{k_z}\\
+f & -i\omega & \frac{k_y}{k_z}\\
+-N^2\frac{k_x}{k_z} & -N^2\frac{k_y}{k_z} & -i\omega\end{vmatrix}&=-i\omega\left(-\omega^2+N^2\left(\frac{k_y}{k_z}\right)^2\right)+f\left(-i\omega f+N^2\frac{k_xk_y}{k_z^2}\right)\\
+&+\frac{k_x}{k_z}\left(-N^2\frac{k_y}{k_z}f-i\omega N^2\frac{k_x}{k_z}\right)\\
+&=i\omega\left(-\omega^2+f^2+N^2\frac{k_x^2+k_y^2}{k_z^2}\right)=0\\
+\implies \omega=0,\,\,\omega&=\pm\sqrt{f^2+N^2\frac{k_x^2+k_y^2}{k_z^2}}
+\end{aligned}$$We turn our attention to non-zero frequencies, as these will actually describe wave propagation. Writing $k_h^2=k_x^2+k_y^2$ we see that the frequency for a given wavevector $\underline{k}$ depends only on the ratio $k_h/k_z$. Defining $\theta$ to be the angle between $\underline{k}$ and $\underline{e}_z$, we see that$$\Large \frac{k_h}{k_z}=\tan\theta$$all wavevectors with the same $\theta$ will therefore have the same frequency:![[Atmospheric and Oceanic waves 2026-12-01 14.35.34.excalidraw]]From the definition of group velocity, it must be perpendicular to surfaces of constant $\omega$ and so it appears normal to these cones. Phase velocity is parallel to $\underline{k}$ and therefore points along the cone, that is energy/information propagates perpendicular to crest/trough propagation. We can see this explicitly by calculating $\underline{c}_g$ and checking that it has vanishing inner product with $\underline{k}$.
+
+# Rossby waves:
+
