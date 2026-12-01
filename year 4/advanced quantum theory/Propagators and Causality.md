@@ -87,4 +87,4 @@ Choosing different integration contours leads to different propagators:
 > The retarded propagator corresponds to a contour above both poles, with form given by:$$\Large G_R(y-x)=\theta(y^0-x^0)(D(y-x)-D(x-y))$$
 > The advanced propagator corresponds to a contour below both poles, with form given by:$$\Large G_A(y-x)=\theta(x^0-y^0)(D(x-y)-D(y-x))$$
 
-Note these satisfy $G_A(y-x)=G_R(x-y)$.
+Note these satisfy $G_A(y-x)=G_R(x-y)$. We also provide the specific computation of each propagator to leading order as $\epsilon\to0$:![[Propagators and Causality 2026-12-01 11.13.31.excalidraw]]
