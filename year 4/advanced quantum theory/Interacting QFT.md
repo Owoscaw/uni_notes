@@ -148,3 +148,40 @@ N_1&=-\frac{i}{4!}\int d^4z\langle 0|T(\phi_I(y)\phi_I(x))\phi_I^4(z)|0\rangle\\
 N_1&=-\frac{i}{4!}\int d^4z(3G(y-z)G(0)^2+12G(y-z)G(x-z)G(0))\\
 &=-\frac{i}{4!}\int d^4z(N_1^\text{disc}+N_1^\text{conn})
 \end{aligned}$$For the full numerator, the $\phi_I(y)\phi_I(x)$ produce what we call "external legs" while the $k$ fields in the integrals produce $k$ vertices each with $4$ legs. The way to systematically compute the full numerator is then given by connecting all $2+4k$ legs in all possible ways. If we wanted an $n$ point contraction instead of $2$ points, we would do the same for all $n+4k$ legs.
+
+It remains to calculate the denominator:$$\Large\begin{aligned}
+D&=\langle 0|U(-\infty,+\infty)|0\rangle=\langle 0|T\left(\mathbb{1}-\frac{i\lambda}{4!}\int d^4z\phi_I^4(z)+\mathcal{O}(\lambda^2)\right)\\
+D_0&=\langle 0|0\rangle=1\\
+D_1&=-\frac{i}{4!}\int d^4z \langle 0|\phi_I^4(z)|0\rangle=-\frac{i}{8}\int d^4z\,G(0)^2
+\end{aligned}$$Where we use the symmetry factor, which we will talk about now.
+
+## Symmetry factor:
+Consider a correlation function for $n$-fields at a given order in our perturbative expansion $\lambda^k$$$\Large \langle 0|T\left(\Phi_I(y_1)\dots\phi_I(y_n)\frac{H_\text{int}^k}{k!}\right)|0\rangle$$, we can do this by drawing a Feynman diagram:
+> Write all inequivalent Feynman diagrams with labelled external points $y_1,\dots,y_n$.
+> For each line connecting two points, we have a Feynman propagator $G(y-x)$.
+> For each vertex we write $-i\lambda\int d^4z$.
+> Divide by the symmetry factor of the Feynman diagram.
+
+This symmetry factor comes from the fact that different contractions can lead to the same Feynman diagram. A vertex will have $n$ total lines, and so we get $n!$ permutations of these lines and must therefore divide through by $n!$. When we expanded the exponential, we also divide through by $k!$ at $k$th order. The overall factor $1/S$ will therefore be the correct constant, and originates from the symmetry of Feynman diagrams.
+
+In our example before, the integral would be invariant under swapping the endpoints of the loop:![[Interacting QFT 2026-12-01 10.23.13.excalidraw]]Diving through by this factor is consistent with the result we found by hand (noting we divide further by $4!$). More generally, we have the rules:
+> We define $g$ as the number of permutations of fully internal vertices (i.e. they do not connect to external lines) that given identical diagrams. If only the trivial permutation gives the same diagram, set $g=1$.
+> Let $d$ be the number of "double bubbles" (like we saw with $z$ in the first diagram).
+> Let $\beta$ be the number of lines connecting a vertex to itself.
+> Let $\alpha_n$ for $n=1,\dots,4$ be the number of pairs of vertices connected by $n$ lines.
+> The symmetry factor is then given by:$$\Large S=g(2^d)(2^\beta)\prod_{n=1}^4(n!)^{\alpha_n}$$
+
+Let us appreciate this with a more complex example:![[Interacting QFT 2026-12-01 10.30.29.excalidraw]]
+
+The last diagram we computed is equivalent to $D_1$, the second term in our expansion of the denominator. Now let us return to our calculation of the correlation function:$$\Large\begin{aligned}
+ \langle \Omega|T(\phi(y)\phi(x))|\Omega\rangle&=\frac{N_0+\lambda N_1+\dots}{D_1+\lambda D_1+\dots}\\
+&=\frac{N_0}{D_0}+\lambda\left(\frac{N_1}{D_0}-\frac{N_0 D_1}{D_0}\right)+\mathcal{O}(\lambda^2)\\
+N_0&=G(y-x)\\
+N_1&=N_1^\text{disc}+N_1^\text{conn}\\
+&=N_0 D_1+N_1^\text{conn}\\
+\implies \langle \Omega|T(\phi(y)\phi(x))|\Omega\rangle&=\frac{N_0}{D_0}+\lambda\frac{N_1^\text{conn}}{D_0}+\mathcal{O}(\lambda^2)
+\end{aligned}$$Note that the expansion of the denominator cancelled the disconnected part of $N_1$. This suggests:$$\Large\begin{aligned}
+\langle \Omega|T(\phi(y)\phi(x))|\Omega\rangle&=\frac{\sum\text{all FD with 2 ext. legs}}{\sum\text{all vacuum bubble diagrams}}\\
+&=\sum\text{all FD with 2 ext. legs and no vacuum bubbles}
+\end{aligned}$$Note that there are still disconnected diagrams. 
+
