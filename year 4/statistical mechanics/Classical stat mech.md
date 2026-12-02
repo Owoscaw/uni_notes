@@ -39,3 +39,31 @@ _\text{recalling}\frac{1}{T}&=\left(\frac{\partial S}{\partial E}\right)_{V,N}\\
 \implies S_1'(E_*)=\frac{1}{T_1}&=\frac{1}{T_2}=S'_2(E-E_*)\\
 \implies T_1&=T_2
 \end{aligned}$$, we have arrived at the zeroth law!
+
+We have found that entropy is equivalent to the number of accessible states on a microscopic scale, while inverse temperature if the derivative of this wrt energy. Let us now consider two systems at slightly different temperatures brought into contact:
+> Although energy is exchanged, total energy is conserved and so:$$\Large\delta E_1+\delta E_2=0$$
+> Assuming these changed in energy are small, we examine the total change in entropy:$$\Large\begin{aligned}
+\delta S&=\frac{\partial S_1(E_1)}{\partial E}\delta E_1+\frac{\partial S_2(E_2)}{\partial E}\delta E_2\\
+&=\left(\frac{\partial S_1(E_1)}{\partial E}-\frac{\partial S_2(E_2)}{\partial E}\right)\delta E_1\\
+&=\left(\frac{1}{T_1}-\frac{1}{T_2}\right)\delta E_1>0
+\end{aligned}$$We have said this is positive as entropy never decreases. 
+> We therefore see that if $\delta E_1<0$ we must have $T_1>T_2$ and vice versa, i.e. energy flows from the hotter system to the colder.
+
+## Thermodynamic stability:
+So far, we have only extremised entropy, never verified that the extremum was a minimum. Let us therefore compute the second derivative$$\Large \frac{\partial^2S}{\partial E^2}=\frac{\partial }{\partial E}\frac{1}{T}=-\frac{1}{T^2}\frac{\partial T}{\partial E}=-\frac{1}{T^2C_V}$$, where we kept all $V,N$ fixed and $C_V$ is [[Thermodynamics#Energy, heat, and the 1st Law|specific heat capacity]] at a fixed volume. Therefore this derivative is negative if $C_V>0$, this is intuitive as adding energy should make the temperature increased. If this is satisfied, we say the system is thermodynamically stable.
+
+## Work and the first law:
+Now let us consider the first law of thermodynamics in the microcanonical ensemble. Consider an energetically isolated system, dependent on volume $V$, # of particles $N$, etc. We denote these by a vector of generalised displacements $\underline{x}=(V,N,\dots)$. Changing coordinates $\underline{x}\to\underline{x}+d\underline{x}$, we see work $\dbar W=\underline{y}\cdot d\underline{x}$ is done on the system where $\underline{y}$ is the vector of conjugate generalised forces.
+
+The system is isolated, so we have:$$\Large dE=\dbar W=\underline{y}\cdot d\underline{x}$$Let us see how the entropy changed under such transformation:$$\Large\begin{aligned}
+dS(E,\underline{x})&=S(E+\underline{y}\cdot d\underline{x},\underline{x}+d\underline{x})-S(E,\underline{x})\\
+&=S(E+\underline{y}\cdot d\underline{x},\underline{x}+d\underline{x})-S(E,\underline{x}+d\underline{x})+S(E,\underline{x}+d\underline{x})-S(E,\underline{x})\\
+&=\left(\frac{\partial S}{\partial E}|_\underline{x}+\frac{\partial S}{\partial \underline{x}}|_E\right)\cdot d\underline{x}
+\end{aligned}$$Now we imagine allowing these coordinates to change. In our case, the system will maximise entropy by changing $\underline{x}\to\underline{x}+d\underline{x}$, unless the entropy was already maximised (i.e. bracketed term vanishes). Therefore, if we are in equilibrium we have:$$\Large \frac{\partial S}{\partial E}|_\underline{x}+\frac{\partial S}{\partial \underline{x}}|_E=0\implies \frac{\partial S}{\partial\underline{x}}|_E=-\frac{\underline{y}}{T}$$
+Now let us consider a more general variation, where we allow energy to change also. In this case we have:$$\Large\begin{aligned}
+dS(E,\underline{x})&=S(E+dE,\underline{x}+d\underline{x})-S(E,\underline{x})\\
+&=S(E+dE,\underline{x}+d\underline{x})-S(E,\underline{x}+d\underline{x})+S(E,\underline{x}+d\underline{x})-S(E,\underline{x})\\
+&=\frac{\partial S}{\partial E}|_\underline{x}dE+\frac{\partial S}{\partial \underline{x}}|_Ed\underline{x}\\
+&=\frac{1}{T}(dE-\underline{y}\cdot d\underline{x})\\
+\implies dE&=TdS+\underline{y}\cdot d\underline{x}
+\end{aligned}$$We have recovered the first law of thermodynamics in differential form. Note that the second term becomes $-p\,dV$ if the only generalised displacement is $V$.
