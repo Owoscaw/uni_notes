@@ -98,4 +98,6 @@ We are finally ready to calculate entropy:$$\Large\begin{aligned}
 S(E,V,N)&=k_B\log\Omega(E,V,N)\\
 &=k_B\log\left(V^N\frac{2\pi^{3N/2}}{\Gamma\left(3N/2\right)2E}\frac{(2mE)^{3N/2}}{\frac{h^{3N}}{E}f(N)}\right)\\
 &=Nk_B\log\left(\frac{V(2\pi mE)^{3/2}}{h^3}\right)-k_B\log\Gamma\left(\frac{3N}{2}\right)-k_B\log f(N)
-\end{aligned}$$I don't like the Gamma function being here, so let us use its relation to the factorial and Stirling's formula to write$$\Large \log\Gamma\left(\frac{3N}{2}\right)\approx\frac{3N}{2}\left(\log\frac{3N}{2}-1\right)=\frac{3N}{2}\log\frac{3N}{2c}$$
+\end{aligned}$$I don't like the Gamma function being here, so let us use its relation to the factorial and Stirling's formula to write$$\Large \log\Gamma\left(\frac{3N}{2}\right)\approx\frac{3N}{2}\left(\log\frac{3N}{2}-1\right)=\frac{3N}{2}\log\frac{3N}{2e}$$, for large $N$ of course. Substituting this into the above, we find our expression for entropy of an ideal gas with energy $E$, number of particles $N$, each with mass $m$:$$\Large S=Nk_B\log\left(\frac{V}{h^3}\left(\frac{4\pi em}{3}\frac{E}{N}\right)^{3/2}\right)-k_B\log f(N)$$
+## Implications:
+Let us see what this formula implies for certain macroscopic quantities. We start by looking at temperature$$\Large \frac{1}{T}=\frac{\partial S}{\partial E}|_{V,N}=\frac{\partial }{\partial E}(Nk_B\log E^{3/2}+\dots)=\frac{3}{2}\frac{Nk_B}{E}$$, which we usually invert to write $E$ as a function of $T$:$$\Large \implies E$$
