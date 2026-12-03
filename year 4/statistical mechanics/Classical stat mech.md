@@ -117,4 +117,4 @@ We expect entropy to be an extensive quantity, that is, it scales like $N$ (at l
 The lack of extensivity hints at a deeper problem, setting $f(N)=1$ we can write the expression for entropy as:$$\Large\begin{aligned}
 _\text{defining }\sigma&=\frac{3}{2}\log\left(\frac{4\pi em}{3h^2}\log\frac{E}{N}\right)\\
 \implies S(E,V,N)&=Nk_B(\log V+\sigma)
-\end{aligned}$$Note that $\sigma$ depends only on the ratio $E/N$. Now consider two boxes of gas with two sets of particles and volumes $(E_1,V_1,N_1),(E_2,V_2,E_N)$
+\end{aligned}$$Note that $\sigma$ depends only on the ratio $E/N$. Now consider two boxes of gas with two sets of particles and volumes $(E_1,V_1,N_1),(E_2,V_2,N_2)$ which we set to the same temperature. From our recently derived formula, we find$$\Large\frac{3}{2}k_BT=\frac{E_1}{N_1}=\frac{E_2}{N_2}$$that the energy per particle is the same for both gasses. Let us calculate the initial entropy:$$\Large S_i=S_1+S_2=N_1k_B(\log V_1+\sigma_1)+N_2k_B(\log V_2+\sigma_2)$$
