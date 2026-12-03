@@ -100,4 +100,13 @@ S(E,V,N)&=k_B\log\Omega(E,V,N)\\
 &=Nk_B\log\left(\frac{V(2\pi mE)^{3/2}}{h^3}\right)-k_B\log\Gamma\left(\frac{3N}{2}\right)-k_B\log f(N)
 \end{aligned}$$I don't like the Gamma function being here, so let us use its relation to the factorial and Stirling's formula to write$$\Large \log\Gamma\left(\frac{3N}{2}\right)\approx\frac{3N}{2}\left(\log\frac{3N}{2}-1\right)=\frac{3N}{2}\log\frac{3N}{2e}$$, for large $N$ of course. Substituting this into the above, we find our expression for entropy of an ideal gas with energy $E$, number of particles $N$, each with mass $m$:$$\Large S=Nk_B\log\left(\frac{V}{h^3}\left(\frac{4\pi em}{3}\frac{E}{N}\right)^{3/2}\right)-k_B\log f(N)$$
 ## Implications:
-Let us see what this formula implies for certain macroscopic quantities. We start by looking at temperature$$\Large \frac{1}{T}=\frac{\partial S}{\partial E}|_{V,N}=\frac{\partial }{\partial E}(Nk_B\log E^{3/2}+\dots)=\frac{3}{2}\frac{Nk_B}{E}$$, which we usually invert to write $E$ as a function of $T$:$$\Large \implies E$$
+Let us see what this formula implies for certain macroscopic quantities. We start by looking at temperature$$\Large \frac{1}{T}=\frac{\partial S}{\partial E}|_{V,N}=\frac{\partial }{\partial E}(Nk_B\log E^{3/2}+\dots)=\frac{3}{2}\frac{Nk_B}{E}$$, which we usually invert to write $E$ as a function of $T$:$$\Large \implies E=\frac{3}{2}Nk_BT$$The factor of $3$ in the numerator comes from the fact we work in $3$ dimensions, the whole prefactor would be $d/2$ in $d$ dimensions. This makes sense, as the particle is free to move in more dimensions and so a higher energy is associated to the same temperature.
+
+Now let us find pressure, which we already have an expression for in terms of entropy:$$\Large\begin{aligned}
+dE&=TdS-pdV\\
+\implies dS&=\frac{dE}{T}+\frac{p}{T}dV\\
+\implies \frac{p}{T}&=\frac{\partial S}{\partial V}|_{E,N}\\
+&=\frac{\partial }{\partial V}(Nk_B\log V+\dots)\\
+&=\frac{Nk_B}{V}\\
+\implies pV&=Nk_BT
+\end{aligned}$$We have succesfully recovered macroscopic properties of the ideal g
