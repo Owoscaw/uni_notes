@@ -82,4 +82,10 @@ x_1,\dots,x_N\to y_1,\dots,y_N\implies\prod_idx_i&=\begin{vmatrix}\frac{\partial
 \vdots & \ddots & \vdots\\
 \frac{\partial x_N}{\partial y_1} & \dots & \frac{\partial x_N}{\partial y_N}\end{vmatrix}\prod_idy_i\\
 \implies\prod_{I=1}^Nd^3p_I&=d^{3N-1}\theta_{3N-1}dp\,p^{3N-1}
-\end{aligned}$$For $N=1$ this reproduces the regular 
+\end{aligned}$$For $N=1$ this reproduces the normal relation between Euclidean and polar coordinates in $\Re^3$.
+> We find our integral becomes:$$\Large\begin{aligned}
+\mathcal{N}(E,V,N)&=V^n\int d^{3N-1}\theta_{3N-1}dp\,p^{3N-1}\delta\left(\frac{p^2}{2m}-E\right)\\
+&=V^N\Omega_{3N}\int dp\,p^{3N-1}\delta\left(\frac{p^2}{2m}-E\right)
+\\
+_\text{where }\Omega_{3N}&=\int d^{3N-1}\theta_{3N-1}
+\end{aligned}$$We could introduce $\Omega_{3N}$ due to the integrand being independent of any angle. Here, $\Omega_{3N}$ can be thought of as the surface area of a $3N-1$ dimensional sphere in $3N$ dimensions
