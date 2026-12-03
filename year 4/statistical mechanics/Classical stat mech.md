@@ -70,4 +70,9 @@ dS(E,\underline{x})&=S(E+dE,\underline{x}+d\underline{x})-S(E,\underline{x})\\
 
 # The ideal gas:
 
-We can now derive the properties of the ideal gas ($PV=Nk_BT$) from first principles (yay!). Consider $N$ gas molecules confined in a box of volume $V$, the Hamiltonian is then the sum of $N$ single-particle Hamiltonians:$$\Large H+\sum_{I=1}^N\left(\frac{\underline p_I^2}{2m}+U(\underline{q}_I)\right)$$Here, potential energy $U(\underline{q}_I)=0$ if $\underline{q}_I$ is inside the box and infinite otherwise. Boltzmann dictates the probability for the whole system is$$\Large \rho_{E,V,N}(q,p)=\frac{1}{\mathcal{N}(E,V,N)}\delta(H(q,p)-E)$$
+We can now derive the properties of the ideal gas ($PV=Nk_BT$) from first principles (yay!). Consider $N$ gas molecules confined in a box of volume $V$, the Hamiltonian is then the sum of $N$ single-particle Hamiltonians:$$\Large H+\sum_{I=1}^N\left(\frac{\underline p_I^2}{2m}+U(\underline{q}_I)\right)$$Here, potential energy $U(\underline{q}_I)=0$ if $\underline{q}_I$ is inside the box and infinite otherwise. Boltzmann dictates the probability for the whole system is:$$\Large \rho_{E,V,N}(q,p)=\frac{1}{\mathcal{N}(E,V,N)}\delta(H(q,p)-E)$$We now calculate the entropy of an ideal gas and compare to thermodynamics:
+> We start by looking at the accessible volume in phase space $\mathcal{N}$:$$\Large\begin{aligned}
+\mathcal{N}(E,V,N)&=\int_\mathcal{P}\prod_{I=1}^Nd^3q_I\,d^3p_I\delta(H(q,p)-E)\\
+&=\int_\mathcal{P}\prod_{I=1}^N d^3q_I\,d^3p_I\delta\left(\sum_{I=1}^N\left(\frac{\underline{p}_I^2}{2m}+U(\underline{q}_I)\right)-E\right)\\
+&=V^N\int\prod_{I=1}^Nd^3p_I\delta\left(\sum_{I=1}^N\frac{\underline{p}_I^2}{2m}-E\right)
+\end{aligned}$$
