@@ -75,4 +75,6 @@ We can now derive the properties of the ideal gas ($PV=Nk_BT$) from first princi
 \mathcal{N}(E,V,N)&=\int_\mathcal{P}\prod_{I=1}^Nd^3q_I\,d^3p_I\delta(H(q,p)-E)\\
 &=\int_\mathcal{P}\prod_{I=1}^N d^3q_I\,d^3p_I\delta\left(\sum_{I=1}^N\left(\frac{\underline{p}_I^2}{2m}+U(\underline{q}_I)\right)-E\right)\\
 &=V^N\int\prod_{I=1}^Nd^3p_I\delta\left(\sum_{I=1}^N\frac{\underline{p}_I^2}{2m}-E\right)
-\end{aligned}$$
+\end{aligned}$$Note we integrated over $q_I$ in the last line to pull out a factor of $V^N$, which makes sense if you think about it.
+> Let us think about this integral, we are integrating over a $3N$ dimensional vector $\underline{p}_I$. $\sum_I\underline{p}_I^2$ can therefore be considered to be the square distance from the origin in $3N$ dimensional space. It makes sense that this integral is spherically symmetric.
+> This suggests that we should switch to polar coordinates, with our "radius"$$\Large p=\sqrt{\sum_{I=1}^N\underline{p}_I^2}$$and our $3N-1$ angular integration variables we will call $\theta_{3N-1}$.
