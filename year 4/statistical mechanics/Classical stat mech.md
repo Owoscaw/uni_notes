@@ -90,4 +90,6 @@ We find our integral becomes:$$\Large\begin{aligned}
 _\text{where }\Omega_{3N}&=\int d^{3N-1}\theta_{3N-1}
 \end{aligned}$$We could introduce $\Omega_{3N}$ due to the integrand being independent of any angle. Here, $\Omega_{3N}$ can be thought of as the surface area of a $3N-1$ dimensional sphere in $3N$ dimensions. 
 
-To finish this integral, we change variables $\epsilon=\frac{p^2}{2m}\implies d\epsilon=\frac{p}{m}dp=\frac{\sqrt{2m\epsilon}}{m}dp$:$$\Large \mathcal{N}(E,V,N)=V^N\Omega_{3N}\int d\epsilon\frac{m}{\sqrt{2m\epsilon}}(\sqrt{2m\epsilon})^{3N-1}\delta(\epsilon-E)$$Finally we can evaluate the delta function to escape the integral and arrive at:$$\Large \mathcal{N}(E,V,N)=V^N\Omega_{3N}\frac{1}{2E}(2mE)^{3N/2}$$
+To finish this integral, we change variables $\epsilon=\frac{p^2}{2m}\implies d\epsilon=\frac{p}{m}dp=\frac{\sqrt{2m\epsilon}}{m}dp$:$$\Large \mathcal{N}(E,V,N)=V^N\Omega_{3N}\int d\epsilon\frac{m}{\sqrt{2m\epsilon}}(\sqrt{2m\epsilon})^{3N-1}\delta(\epsilon-E)$$Finally we can evaluate the delta function to escape the integral and arrive at:$$\Large \mathcal{N}(E,V,N)=V^N\Omega_{3N}\frac{1}{2E}(2mE)^{3N/2}$$One can find that:$$\Large \Omega_M=\frac{2\pi^{M/2}}{\Gamma(M/2)},\,\,\Gamma(z)=\int_0^\infty dt\,t^{z-1}e^{-t}$$Putting this all together, we have:$$\Large \mathcal{N}(E,V,N)=V^N\frac{2\pi^{3N/2}}{2E\Gamma(3N/2)}(2mE)^{3N/2}$$
+## Finding entropy:
+Recall entropy is given by:$$\Large S(E,V,N)=k_B\log$$
