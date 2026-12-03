@@ -77,4 +77,9 @@ We can now derive the properties of the ideal gas ($PV=Nk_BT$) from first princi
 &=V^N\int\prod_{I=1}^Nd^3p_I\delta\left(\sum_{I=1}^N\frac{\underline{p}_I^2}{2m}-E\right)
 \end{aligned}$$Note we integrated over $q_I$ in the last line to pull out a factor of $V^N$, which makes sense if you think about it.
 > Let us think about this integral, we are integrating over a $3N$ dimensional vector $\underline{p}_I$. $\sum_I\underline{p}_I^2$ can therefore be considered to be the square distance from the origin in $3N$ dimensional space. It makes sense that this integral is spherically symmetric.
-> This suggests that we should switch to polar coordinates, with our "radius"$$\Large p=\sqrt{\sum_{I=1}^N\underline{p}_I^2}$$and our $3N-1$ angular integration variables we will call $\theta_{3N-1}$.
+> This suggests that we should switch to polar coordinates, with our "radius"$$\Large p=\sqrt{\sum_{I=1}^N\underline{p}_I^2}$$and our $3N-1$ angular integration variables we will call $\theta_{3N-1}$. In general, the integration measure will transform by the Jacobian determinant:$$\Large\begin{aligned}
+x_1,\dots,x_N\to y_1,\dots,y_N\implies\prod_idx_i&=\begin{vmatrix}\frac{\partial x_1}{\partial y_1} & \dots & \frac{\partial x_1}{\partial y_N}\\
+\vdots & \ddots & \vdots\\
+\frac{\partial x_N}{\partial y_1} & \dots & \frac{\partial x_N}{\partial y_N}\end{vmatrix}\prod_idy_i\\
+\implies\prod_{I=1}^Nd^3p_I&=d^{3N-1}\theta_{3N-1}dp\,p^{3N-1}
+\end{aligned}$$For $N=1$ this reproduces the regular 
