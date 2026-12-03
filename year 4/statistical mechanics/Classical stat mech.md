@@ -109,4 +109,8 @@ dE&=TdS-pdV\\
 &=\frac{\partial }{\partial V}(Nk_B\log V+\dots)\\
 &=\frac{Nk_B}{V}\\
 \implies pV&=Nk_BT
-\end{aligned}$$We have succesfully recovered macroscopic properties of the ideal g
+\end{aligned}$$We have successfully recovered macroscopic properties of the ideal gas from microscopic properties of individual molecules obeying Hamiltonian mechanics.
+
+## Gibbs paradox:
+We expect entropy to be an extensive quantity, that is, it scales like $N$ (at large $N$). Both $V,E$ are extensive so let us rewrite our expression for entropy:$$\Large S=Nk_B\left(\frac{3}{2}\log\left(\frac{E}{N}\right)+\log V+\log\text{const}\right)-k_B\log f(N)$$The $\log V$ term in the brackets causes $S$ to scale like $N\log N$, breaking extensivity. This is known as the Gibbs paradox, and to remedy it we must fix $f(N)$.
+
