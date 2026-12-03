@@ -70,22 +70,24 @@ dS(E,\underline{x})&=S(E+dE,\underline{x}+d\underline{x})-S(E,\underline{x})\\
 
 # The ideal gas:
 
-We can now derive the properties of the ideal gas ($PV=Nk_BT$) from first principles (yay!). Consider $N$ gas molecules confined in a box of volume $V$, the Hamiltonian is then the sum of $N$ single-particle Hamiltonians:$$\Large H+\sum_{I=1}^N\left(\frac{\underline p_I^2}{2m}+U(\underline{q}_I)\right)$$Here, potential energy $U(\underline{q}_I)=0$ if $\underline{q}_I$ is inside the box and infinite otherwise. Boltzmann dictates the probability for the whole system is:$$\Large \rho_{E,V,N}(q,p)=\frac{1}{\mathcal{N}(E,V,N)}\delta(H(q,p)-E)$$We now calculate the entropy of an ideal gas and compare to thermodynamics:
-> We start by looking at the accessible volume in phase space $\mathcal{N}$:$$\Large\begin{aligned}
+We can now derive the properties of the ideal gas ($PV=Nk_BT$) from first principles (yay!). Consider $N$ gas molecules confined in a box of volume $V$, the Hamiltonian is then the sum of $N$ single-particle Hamiltonians:$$\Large H+\sum_{I=1}^N\left(\frac{\underline p_I^2}{2m}+U(\underline{q}_I)\right)$$Here, potential energy $U(\underline{q}_I)=0$ if $\underline{q}_I$ is inside the box and infinite otherwise. Boltzmann dictates the probability for the whole system is:$$\Large \rho_{E,V,N}(q,p)=\frac{1}{\mathcal{N}(E,V,N)}\delta(H(q,p)-E)$$We now calculate the entropy of an ideal gas and compare to thermodynamics.
+
+## Calculating $\mathcal{N}$:
+We start by looking at the accessible volume in phase space $\mathcal{N}$:$$\Large\begin{aligned}
 \mathcal{N}(E,V,N)&=\int_\mathcal{P}\prod_{I=1}^Nd^3q_I\,d^3p_I\delta(H(q,p)-E)\\
 &=\int_\mathcal{P}\prod_{I=1}^N d^3q_I\,d^3p_I\delta\left(\sum_{I=1}^N\left(\frac{\underline{p}_I^2}{2m}+U(\underline{q}_I)\right)-E\right)\\
 &=V^N\int\prod_{I=1}^Nd^3p_I\delta\left(\sum_{I=1}^N\frac{\underline{p}_I^2}{2m}-E\right)
-\end{aligned}$$Note we integrated over $q_I$ in the last line to pull out a factor of $V^N$, which makes sense if you think about it.
-> Let us think about this integral, we are integrating over a $3N$ dimensional vector $\underline{p}_I$. $\sum_I\underline{p}_I^2$ can therefore be considered to be the square distance from the origin in $3N$ dimensional space. It makes sense that this integral is spherically symmetric.
-> This suggests that we should switch to polar coordinates, with our "radius"$$\Large p=\sqrt{\sum_{I=1}^N\underline{p}_I^2}$$and our $3N-1$ angular integration variables we will call $\theta_{3N-1}$. In general, the integration measure will transform by the Jacobian determinant:$$\Large\begin{aligned}
+\end{aligned}$$Note we integrated over $q_I$ in the last line to pull out a factor of $V^N$, which makes sense if you think about it. Let us think about this integral, we are integrating over a $3N$ dimensional vector $\underline{p}_I$. $\sum_I\underline{p}_I^2$ can therefore be considered to be the square distance from the origin in $3N$ dimensional space. It makes sense that this integral is spherically symmetric. This suggests that we should switch to polar coordinates, with our "radius"$$\Large p=\sqrt{\sum_{I=1}^N\underline{p}_I^2}$$and our $3N-1$ angular integration variables we will call $\theta_{3N-1}$. In general, the integration measure will transform by the Jacobian determinant:$$\Large\begin{aligned}
 x_1,\dots,x_N\to y_1,\dots,y_N\implies\prod_idx_i&=\begin{vmatrix}\frac{\partial x_1}{\partial y_1} & \dots & \frac{\partial x_1}{\partial y_N}\\
 \vdots & \ddots & \vdots\\
 \frac{\partial x_N}{\partial y_1} & \dots & \frac{\partial x_N}{\partial y_N}\end{vmatrix}\prod_idy_i\\
 \implies\prod_{I=1}^Nd^3p_I&=d^{3N-1}\theta_{3N-1}dp\,p^{3N-1}
 \end{aligned}$$For $N=1$ this reproduces the normal relation between Euclidean and polar coordinates in $\Re^3$.
-> We find our integral becomes:$$\Large\begin{aligned}
+We find our integral becomes:$$\Large\begin{aligned}
 \mathcal{N}(E,V,N)&=V^n\int d^{3N-1}\theta_{3N-1}dp\,p^{3N-1}\delta\left(\frac{p^2}{2m}-E\right)\\
 &=V^N\Omega_{3N}\int dp\,p^{3N-1}\delta\left(\frac{p^2}{2m}-E\right)
 \\
 _\text{where }\Omega_{3N}&=\int d^{3N-1}\theta_{3N-1}
-\end{aligned}$$We could introduce $\Omega_{3N}$ due to the integrand being independent of any angle. Here, $\Omega_{3N}$ can be thought of as the surface area of a $3N-1$ dimensional sphere in $3N$ dimensions
+\end{aligned}$$We could introduce $\Omega_{3N}$ due to the integrand being independent of any angle. Here, $\Omega_{3N}$ can be thought of as the surface area of a $3N-1$ dimensional sphere in $3N$ dimensions. 
+
+To finish this integral, we change variables $\epsilon=\frac{p^2}{2m}\implies d\epsilon=\frac{p}{m}dp=\frac{\sqrt{2m\epsilon}}{m}dp$:$$\Large \mathcal{N}(E,V,N)=V^N\Omega_{3N}\int d\epsilon\frac{m}{\sqrt{2m\epsilon}}(\sqrt{2m\epsilon})^{3N-1}\delta(\epsilon-E)$$Finally we can evaluate the delta function to escape the integral and arrive at:$$\Large \mathcal{N}(E,V,N)=V^N\Omega_{3N}\frac{1}{2E}(2mE)^{3N/2}$$
