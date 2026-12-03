@@ -114,3 +114,7 @@ dE&=TdS-pdV\\
 ## Gibbs paradox:
 We expect entropy to be an extensive quantity, that is, it scales like $N$ (at large $N$). Both $V,E$ are extensive so let us rewrite our expression for entropy:$$\Large S=Nk_B\left(\frac{3}{2}\log\left(\frac{E}{N}\right)+\log V+\log\text{const}\right)-k_B\log f(N)$$The $\log V$ term in the brackets causes $S$ to scale like $N\log N$, breaking extensivity. This is known as the Gibbs paradox, and to remedy it we must fix $f(N)$.
 
+The lack of extensivity hints at a deeper problem, setting $f(N)=1$ we can write the expression for entropy as:$$\Large\begin{aligned}
+_\text{defining }\sigma&=\frac{3}{2}\log\left(\frac{4\pi em}{3h^2}\log\frac{E}{N}\right)\\
+\implies S(E,V,N)&=Nk_B(\log V+\sigma)
+\end{aligned}$$Note that $\sigma$ depends only on the ratio $E/N$. Now consider two boxes of gas with two sets of particles and volumes $(E_1,V_1,N_1),(E_2,V_2,E_N)$
