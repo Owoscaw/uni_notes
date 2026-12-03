@@ -67,3 +67,6 @@ dS(E,\underline{x})&=S(E+dE,\underline{x}+d\underline{x})-S(E,\underline{x})\\
 &=\frac{1}{T}(dE-\underline{y}\cdot d\underline{x})\\
 \implies dE&=TdS+\underline{y}\cdot d\underline{x}
 \end{aligned}$$We have recovered the first law of thermodynamics in differential form. Note that the second term becomes $-p\,dV$ if the only generalised displacement is $V$.
+
+# The ideal gas:
+
