@@ -70,3 +70,4 @@ dS(E,\underline{x})&=S(E+dE,\underline{x}+d\underline{x})-S(E,\underline{x})\\
 
 # The ideal gas:
 
+We can now derive the properties of the ideal gas ($PV=Nk_BT$) from first principles (yay!). Consider $N$ gas molecules confined in a box of volume $V$, the Hamiltonian is then the sum of $N$ single-particle Hamiltonians:$$\Large H+\sum_{I=1}^N\left(\frac{\underline p_I^2}{2m}+U(\underline{q}_I)\right)$$Here, potential energy $U(\underline{q}_I)=0$ if $\underline{q}_I$ is inside the box and infinite otherwise. Boltzmann dictates the probability for the whole system is$$\Large \rho_{E,V,N}(q,p)=\frac{1}{\mathcal{N}(E,V,N)}\delta(H(q,p)-E)$$
