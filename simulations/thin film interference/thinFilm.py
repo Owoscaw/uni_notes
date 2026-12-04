@@ -145,12 +145,12 @@ class Film:
         """Return reflected D65 light as an (size, size, 3) uint8 sRGB image.
         theta is in degrees from the surface normal. The stack is air, a
         non-absorbing fluid film, and a non-absorbing substrate."""
-        theta = self._validate_incident_angle(theta)
-        path_diff = self.getPathDiff(theta)
+        thetaPrime = self._validate_incident_angle(theta)
+        path_diff = self.getPathDiff(thetaPrime)
 
         # Snell's law gives each medium's ray angle from the incident angle in air.
-        sin_theta_air = np.sin(np.deg2rad(theta))
-        cos_theta_air = np.cos(np.deg2rad(theta))
+        sin_theta_air = np.sin(np.deg2rad(thetaPrime))
+        cos_theta_air = np.cos(np.deg2rad(thetaPrime))
         cos_theta_film = np.sqrt(
             1 - (sin_theta_air / self.fluidIndex) ** 2 + 0j
         )
@@ -283,5 +283,6 @@ class Film:
 
 if __name__ == "__main__":
     test = Film(size=500, refIndex=1.0, fluidIndex=1.33, heightScale=1e-9, dt=1.0)
+    test.draw_gaussian(0.5, 0.5, sigma=0.1, amplitude=1.0)
     test.update()
-    print(test.h)
+    print(test.getRGB())
