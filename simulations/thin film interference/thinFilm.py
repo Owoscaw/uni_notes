@@ -58,19 +58,12 @@ class Film:
 
         theta is the incident angle in air, in degrees from the surface normal.
         """
-        theta = self._validate_incident_angle(theta)
         sin_theta_film = np.sin(np.deg2rad(theta)) / self.fluidIndex
         if abs(sin_theta_film) >= 1:
             raise ValueError("the incident ray does not propagate in the film")
 
         cos_theta_film = np.sqrt(1 - sin_theta_film**2)
         return 2 * self.fluidIndex * self.h * self.heightScale * cos_theta_film
-
-    @staticmethod
-    def _validate_incident_angle(theta):
-        theta = float(theta)
-        if not np.isfinite(theta) or abs(theta) >= 90:
-            raise ValueError("theta must be a finite angle between -90 and 90 degrees")
 
     @staticmethod
     def _fresnel_coefficients(
@@ -145,12 +138,11 @@ class Film:
         """Return reflected D65 light as an (size, size, 3) uint8 sRGB image.
         theta is in degrees from the surface normal. The stack is air, a
         non-absorbing fluid film, and a non-absorbing substrate."""
-        thetaPrime = self._validate_incident_angle(theta)
-        path_diff = self.getPathDiff(thetaPrime)
+        path_diff = self.getPathDiff(theta)
 
         # Snell's law gives each medium's ray angle from the incident angle in air.
-        sin_theta_air = np.sin(np.deg2rad(thetaPrime))
-        cos_theta_air = np.cos(np.deg2rad(thetaPrime))
+        sin_theta_air = np.sin(np.deg2rad(theta))
+        cos_theta_air = np.cos(np.deg2rad(theta))
         cos_theta_film = np.sqrt(
             1 - (sin_theta_air / self.fluidIndex) ** 2 + 0j
         )
