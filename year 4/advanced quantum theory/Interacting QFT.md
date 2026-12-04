@@ -69,7 +69,9 @@ It is intuitive to see that this will leave behind the time evolution associated
 > $U(t_1,t_2)U(t_2,t_3)=U(t_1,t_3)$, composition
 > $(U(t_1,t_2))^\dagger=U(t_2,t_1)=U(t_1,t_2)^{-1}$, unitarity
 
-## Vacuum state:
+
+# Vacuum state and correlation functions:
+
 It remains to relate the ground state $|0\rangle$ of the free Hamiltonian in the Schrodinger picture $H_{0S}$ to $|\Omega\rangle$, the vacuum associated with the full theory. Similarly to the free vacuum, we want $|\Omega\rangle$ to satisfy $H |\Omega\rangle=E_0 |\Omega\rangle$, where $H$ is the full Hamiltonian and we normalise such that $\langle \Omega|\Omega\rangle=1$. The full vacuum state will evolve non-trivially in time, so we define far past/distant future state as:$$\Large |0\rangle=\lim_{t\to-\infty}|0_I(t)\rangle,\,\, \langle 0|=\lim_{t\to+\infty}\langle 0_I(t)|$$We claim that$$\Large\begin{aligned}
 \lim_{s\to-\infty}\langle \psi_I(t)|U(t,s)|0\rangle&= \langle \psi_H|\Omega\rangle \langle \Omega|0_H\rangle\\
 \lim_{t\to+\infty}\langle 0|U(t,s)|\psi_I(t)\rangle&=\langle 0_H|\Omega\rangle \langle \Omega|\psi_H\rangle
@@ -183,5 +185,12 @@ N_1&=N_1^\text{disc}+N_1^\text{conn}\\
 \end{aligned}$$Note that the expansion of the denominator cancelled the disconnected part of $N_1$. This suggests:$$\Large\begin{aligned}
 \langle \Omega|T(\phi(y)\phi(x))|\Omega\rangle&=\frac{\sum\text{all FD with 2 ext. legs}}{\sum\text{all vacuum bubble diagrams}}\\
 &=\sum\text{all FD with 2 ext. legs and no vacuum bubbles}
-\end{aligned}$$Note that there are still disconnected diagrams. 
-
+\end{aligned}$$To see this equality, let us denote the numerator by $N_k$ and notice:
+> We saw we can split this sum in the form$$\Large N_k=\tilde N_kD_0+\tilde N_{k-1}D_1+\dots+\tilde N_0D_k$$, where:$$\Large \tilde N_l=\sum\text{all FD w/}n\text{ ext. legs, }l\text{ vertices, no vacuum bubbles}$$To hammer this point in, we draw these out for $n=k=2$:![[Interacting QFT 2026-12-04 15.13.17.excalidraw]]
+> Recalling our numerator expansion for the correlation function, we see:$$\Large\begin{aligned}
+N&=N_0+\lambda N_1+\dots\\
+&=\tilde N_0+\lambda(\tilde N_1D_0+\tilde N_0D_1)+\lambda^2(\tilde N_2+\tilde N_1 D_1+\tilde N_0D_2)+\dots\\
+&=\sum_{k=0}^\infty\lambda^k\sum_{k_1=0}^k\tilde N_{k_1}D_{k-k_1}\\
+&=\sum_{k_1=0}^\infty\lambda^{k_1}\tilde N_{k_1}\cdot\sum_{k_2=0}^\infty\lambda^{k_2}D_{k_2}
+\end{aligned}$$Notice that the rightmost factor is simply the denominator in our perturbative expansion!
+> Therefore we can write:$$\Large \langle \Omega|T(\phi(x_1)\dots\phi(x_n))|\Omega\rangle=\frac{N}{D}=\sum_{k=0}^\infty\lambda^k\tilde N_k$$This is exactly the sum over all FD with $n$ external legs and no vacuum bubbles:$$\Large \langle \Omega|T(\phi(x_1)\dots\phi(x_n))|\Omega\rangle=\sum_k\text{all FD w/ }n\text{ external legs, }k\text{ vertices, no bubbles}$$
