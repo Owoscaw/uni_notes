@@ -32,4 +32,14 @@ R&=\eta^{\mu\nu}R_{\mu\nu}=\partial_\alpha\partial_\beta h^{\alpha\beta}-\square
 &-\frac{1}{2}\left(\eta_{\mu\nu}\partial_\beta\left(\partial_\alpha\bar h^{\alpha\beta}+\frac{1}{2}\partial^\beta h\right)+\partial_\mu\partial_\nu h\right)\\
 &=-\frac{1}{2}\square\bar h_{\mu\nu}+\frac{1}{4}\eta_{\mu\nu}\square h+\frac{1}{2}(\partial_\mu\partial_\alpha\bar h^\alpha_\nu+\partial_\nu\partial_\alpha\bar h^\alpha_\mu+\partial_\mu\partial_\nu h)-\frac{1}{2}\left(\eta_{\mu\nu}\partial_\alpha\partial_\beta\bar h^{\alpha\beta}+\frac{1}{2}\eta_{\mu\nu}\square h\right)\\
 &=-\frac{1}{2}\square\bar h_{\mu\nu}+\frac{1}{2}(\partial_\mu\partial_\alpha\bar h^\alpha_\nu+\partial_\nu\partial_\alpha\bar h^\alpha_\mu-\eta_{\mu\nu}\partial_\alpha\partial_\beta\bar h^{\alpha\beta})
-\end{aligned}$$
+\end{aligned}$$Note we are using $\square$ to denote the D'Alembert operator $-\frac{\partial^2}{\partial t^2}+\underline{\nabla}^2=\eta_{\mu\nu}\partial^\mu\partial^\nu=\partial_\mu\partial^\mu$. This makes the linearisation of Einstein's equations:$$\Large\square\bar h_{\mu\nu}+\eta_{\mu\nu}\partial^\rho\partial^\sigma\bar h_{\rho\sigma}-\partial^\rho\partial_\nu\bar h_{\mu\rho}-\partial^\rho\partial_\mu\bar h_{\nu\rho}=-16\pi GT_{\mu\nu}$$
+
+## Lorentz gauge:
+Observe that we can write our leftover gauge symmetry as$$\Large\begin{aligned}
+\bar h_{\mu\nu}&\to\bar h_{\mu\nu}'=\bar h_{\mu\nu}-(\partial_\mu\xi_\nu+\partial_\nu\xi_\mu-\eta_{\mu\nu}\partial_\rho\xi^\rho)\\
+\implies\partial^\nu\bar h_{\mu\nu}&\to(\partial^\nu\bar h_{\mu\nu})'=\partial^\nu\bar h_{\mu\nu}-\square\xi_\mu
+\end{aligned}$$, so if the initial field configuration $h_{\mu\nu}$ is such that $\partial^\nu\hat h_{\mu\nu}=f_\mu(x)$ for some function $f_\mu$ we choose:$$\Large\square\xi_\mu=f_\mu(x)$$This allows us to impose the Lorentz gauge:$$\huge \partial^\nu\bar h_{\mu\nu}=0$$As the d'Alembert operator is invertible, we can always find solutions to our condition on $\xi$. Denoting by $G(x)$ a [[Green's method#General greens' function|Green's function]] of the operator$$\Large\square_xG(x-y)=\delta^4(x-y)$$, we can write the solution for $\xi$ as:$$\Large \xi_\mu(x)=\int d^4x\,G(x-y)f_\mu(y)$$
+In our choice of gauge, the last three terms on the LHS of our linearised Einstein equation vanish by construction$$\Large \implies\square\bar h_{\mu\nu}=-16\pi GT_{\mu\nu}$$, we are left with a wave equation. Note that this choice of gauge also imposes $\partial^\nu T_{\mu\nu}=0$, the conservation of energy-momentum. This wave equation is how we compute the generation of GWs in linearised theory.
+
+## Transverse-Traceless gauge:
+To study how these waves propagate, as well as their interaction with test masses, we must look at our wave equation outside the source (where $T_{\mu\nu}0$):$$\huge \square\bar h_{\mu\nu}=0$$
