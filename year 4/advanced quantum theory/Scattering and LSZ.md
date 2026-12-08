@@ -33,3 +33,42 @@ We will find a probability matrix that dictates the probability amplitudes of tw
 \end{aligned}$$We see that to determine the S-matrix element, we compute the momentum space time-ordered correlation function, multiply by $k_i^2+M^2$ for each incoming particle and $k_i'^2+M^2$ for each outgoing particle, and place the momenta on-shell (solving EOMs). 
 
 The (non-trivial) contribution to an S-matrix element is captured by connected Feynman diagrams. For $n\to r$ processes, we construct the S-matrix element by first computing connected contributions for $n'\leq n$ incoming particles and $r'\leq r$ outgoing particles. Next we sum over all products of connected contributions subject to the condition that the total incoming and outgoing particles are $n,r$ respectively. One term in the sum will come from the connected Feynman diagram, while other will come from disconnected diagrams. We focus on the contribution from connected diagrams.
+
+# Scattering in $\phi^4$ theory:
+
+Let us consider a $2\to2$ scattering in $\phi^4$ theory. To implement the LSZ formula, we first find the Fourier transform$$\small\langle \Omega|T(\tilde\phi(k_1)\tilde\phi(k_2)\tilde\phi(k_1')\tilde\phi(k_2'))|\Omega\rangle_\text{conn}=\int d^4x_1\int d^4x_2\int d^4x_1'\int d^4x_2'e^{i(k_1x_1+k_2x_2+k_1'x_1'+k_2'x_2')}\cdot\langle\Omega|T(\phi\dots)|\Omega\rangle_\text{conn}$$and expand in powers of $\lambda$. 
+
+At leading order, we have four external points with no vertices. We have seen that it is not possible to draw a connected Feynman diagram with these external points, so we see no contribution at leading order to the connected time-ordered correlation function. It is still insightful to look at the $S$-matric contribution though:
+> At leading order we expect the free theory result, so we find the $S$-matrix element to be:$$\Large\begin{aligned}
+\langle \text{out}|\text{in}\rangle_\text{free}&=\langle 0|a_{\underline{k}_1'}a_{\underline{k}_2'}a_{\underline{k}_1}^\dagger a_{\underline{k}_2}^\dagger |0\rangle\\
+&=(2\pi)^6(\delta^{(3)}(\underline{k}_1'-\underline{k}_1)\delta^{(3)}(\underline{k}_2'-\underline{k}_2)+\delta^{(3)}(\underline{k}_1'-\underline{k}_2)\delta^{(3)}(\underline{k}_2'-\underline{k}_1))
+\end{aligned}$$
+> We see that incoming momenta are equal to outgoing momenta, so the LSZ formula is not directly applicable.
+
+At $\mathcal{O}(\lambda)$, we have a single connected Feynman diagram![[Scattering and LSZ 2026-12-08 21.31.06.excalidraw]], from which position-space Feynman rules dictate:$$\Large \langle \Omega|T(\phi(x_1)\dots\phi(x_2'))|\Omega\rangle_\text{conn}=-i\lambda\int d^4z G(x_1-z)\dots G(x_2'-z)+\mathcal{O}(\lambda^2)$$
+
+We wish to take the Fourier transform of this, so let us consider what happens to a single Feynman propagator:
+> Substituting in our form of the Feynman propagator$$\Large G(y-x)=-i\int\frac{d^4k}{(2\pi)^4}\frac{e^{ik(y-x)}}{k^2+m^2-i\epsilon}$$, we compute:$$\Large\begin{aligned}
+\int d^4xe^{\pm ikx}G(x-z)&=-i\int d^4xe^{\pm ikx}\int\frac{d^4p}{(2\pi)^4}\frac{e^{ip(x-z)}}{p^2+m^2-i\epsilon}\\
+&=-i\int\frac{d^4p}{(2\pi)^4}\frac{e^{-ipx}}{p^2+m^2-i\epsilon}(2\pi)^4\delta^{(4)}(p\pm k)\\
+&=-i\frac{e^{\pm ikz}}{k^2+m^2-i\epsilon}
+\end{aligned}$$Note we integrated over $x$ using the exponential delta function identity and then used that delta function to set $p=\pm k$ and escape the last integral.
+
+Fourier transforming over all four propagators will then yield:$$\small\begin{aligned}
+\langle \Omega|T(\tilde\phi(k_1)\dots\tilde\phi(k_2'))|\Omega\rangle_\text{conn}&=-i\lambda\int d^4z\frac{(-i)^4e^{i(k_1+k_2-k_1'-k_2')z}}{(k_1^2+m^2-i\epsilon)\dots(k_2'^2+m^2-i\epsilon)}+\mathcal{O}(\lambda^2)\\
+&=-i\lambda(2\pi)^4\delta^{(4)}(k_1+k_2-k_1'-k_2')\frac{(-i)^4}{(k_1^2+m^2-i\epsilon)\dots(k_2'^2+m^2-i\epsilon)}+\mathcal{O}(\lambda^2)
+\end{aligned}$$Since we integrated over the position of the vertex, it is implied momentum is conserved at that vertex. That is, momentum in equals momentum out. Applying the LSZ reduction formula to this, noting $M=m+\mathcal{O}(\lambda)$, we see that factors of $i(k^2+M^2)=i(k^2+m^2)+\mathcal{O}(\lambda)$ cancel factors of $\frac{-i}{k^2+m^2-i\epsilon}$ (recalling $\epsilon$ is infinitesimal). Such cancellations apply to all orders in perturbation theory, however it remains to compute contributions left after these cancellations.
+
+To compute these resultant terms, we restrict to a class of Feynman diagrams known as one-particle irreducible diagrams. These are diagrams such that we cannot create two separate diagrams by cutting a single internal leg. This leaves us with$$\Large \langle \text{out}|\text{in}\rangle=(2\pi)^4\delta^{(4)}(k_1+k_2-k_1'-k_2')\frac{-i\lambda}{4\sqrt{\omega_{\underline{k}_1}\omega_{\underline{k}_2}\omega_{\underline{k}_1'}\omega_{\underline{k}_2'}}}$$, the $S$-matrix element for $2\to2$ scattering in $\phi^4$ (at order $\lambda$). Much of the structure of this $S$-matrix comes from kinematics, we will always find that the delta function conserving momentum will show up for any connected Feynman diagram. 
+
+
+## Momentum-space Feynman rules:
+It is conventional to write$$\Large \langle \text{out}|\text{in}\rangle_\text{conn}=(2\pi)^4\delta^{(4)}(k_1+k_2-k_1'-k_2')\frac{1}{4\sqrt{\omega_{\underline{k}_1'}\omega_{\underline{k}_2'}\omega_{\underline{k}_1'}\omega_{\underline{k}_2'}}}i\mathcal{M}$$, where the prefactor contains terms we find via kinematics and the invariant matrix element $i\mathcal{M}$ captures dynamics. We calculate this matrix element using the momentum space Feynman rules:
+> To compute $n\to r$ $S$-matrix elements at $\mathcal{O}(\lambda^k)$, we draw $n+r$ external lines with $k$ vertices.
+> Label each external line with an incoming/outgoing on-shell momentum and construct all inequivalent one-particle irreducible Feynman diagrams.
+> Assign an off-shell momentum $p$ to each internal line, writing a factor of:$$\Large \frac{-i}{p^2+m^2-i\epsilon}$$
+> For each vertex, write a factor of $-i\lambda$ and impose conservation of momentum.
+> Integrate over any internal momenta not fixed by conservation of momentum with the measure:$$\Large\int\frac{d^4p}{(2\pi)^4}$$
+> Divide by the symmetry factor.
+
+Pictorially, we write these rules as:![[Scattering and LSZ 2026-12-08 21.59.16.excalidraw]]
