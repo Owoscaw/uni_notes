@@ -55,4 +55,18 @@ Before we consider which inertial range dominates in a given 2D flow, we look fo
 > Over time, smaller vortices (as shown in $a$) transfer energy to larger ones (as shown in $c$).
 > Larger vortices correspond to smaller values of $k$, and so we see that they become the most energetic structures (ash shown on the right).
 
-This kind of energy transfer is known as the inverse cascade, as opposed to the forward cascade seen in 3D turbulence.
+This kind of energy transfer is known as the inverse cascade, as opposed to the forward cascade seen in 3D turbulence. To make this notions more rigorous, let us analyse the evolution of energy distribution in wavenumber space. For sufficiently narrow initial energy spectrums, we define the characteristic wavenumber:$$\Large k_i=\frac{\int kE(k)dk}{\int E(k)dk}=\frac{\int kE(k)dk}{E_\text{total}}$$
+A fundamental characteristic of turbulence is mixing, explaining the spread of this narrow spectrum in wavenumber space. Strong nonlinear interactions cause energy transfer to other scales, which we quantify with:$$\Large\begin{aligned}
+W&=\int(k-k_i)^2E(k)dk\\
+&=\int k^2E(k)dk-2k_i\int kE(k)dk+k_i^2\int E(k)dk\\
+_\text{recalling defns}&=(Z_\text{total})-2k_i(k_iE_\text{total})+k_i^2(E_\text{total})\\
+\implies&W=Z_\text{total}-k_i^2E_\text{total}
+\end{aligned}$$Since both energy and enstrophy are conserved in 2D turbulence, differentiating the above wrt $t$ gives:$$\Large\begin{aligned}
+\frac{dW}{dt}&=\frac{dZ_\text{total}}{dt}-\frac{d}{dt}(k_i^2E_\text{total})\\
+&=0-E \frac{dk_i^2}{dt}-k_i^2\frac{dE}{dt}\\
+\implies \frac{dk_i^2}{dt}&=-\frac{1}{E}\frac{dW}{dt}
+\end{aligned}$$
+Initial spreading of the energy spectrum implies $\frac{dW}{dt}>0$, so $\frac{dk_i^2}{dt}<0$ and we see a decrease in $k_i$ over time. This indicates that the typical length scale of vortices increases, consistent with our intuition.
+
+## Forced equations:
+We have so far considered the unforced Navier-Stokes equations, consider forcing the flow at an intermediate scale $k_F$. We expect energy to cascade upwards for $k<k_F$, and therefore enstrophy must cascade downwards from $k>k_F$. This dynamic between energy and enstrophy is known as the dual cascade, pictured below:![[Geophysical turbulence 2026-12-08 00.17.04.excalidraw]]In order for statistical stationarity to hold, we must have that energy is dissipated at scales much larger than forcing scales.
