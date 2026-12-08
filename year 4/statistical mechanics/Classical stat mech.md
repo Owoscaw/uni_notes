@@ -120,3 +120,27 @@ _\text{defining }\sigma&=\frac{3}{2}\log\left(\frac{4\pi em}{3h^2}\log\frac{E}{N
 \end{aligned}$$Note that $\sigma$ depends only on the ratio $E/N$. Now consider two boxes of gas with two sets of particles and volumes $(E_1,V_1,N_1),(E_2,V_2,N_2)$ which we set to the same temperature. From our recently derived formula, we find$$\Large\frac{3}{2}k_BT=\frac{E_1}{N_1}=\frac{E_2}{N_2}$$that the energy per particle is the same for both gasses. Let us calculate the initial entropy$$\Large S_i=S_1+S_2=N_1k_B(\log V_1+\sigma_1)+N_2k_B(\log V_2+\sigma_2)$$, noting that as $\sigma$ depends only on energy per particle we have $\sigma_1=\sigma_2=\sigma$. Now let us put the boxes into contact so that $V=V_1+V_2$. As we set the gasses to equal temperature, this will not change after mixing. Final entropy is therefore:$$\Large S_f=N_1k_B\log(V_1+V_2)+N_2k_B\log(V_1+V_2)+k_B(N_1\sigma_1+N_2\sigma_2)$$We see that the only change in entropy comes from the extra freedom associated with the particle positions. Such change is called the entropy of mixing:$$\Large\Delta S_\text{mix}=S_f-S_i=N_1k_B\log\left(\frac{V}{V_1}\right)+N_2k_B\log\left(\frac{V}{V_2}\right)$$
 
 Now, if these gasses were identical (same density), we would expect entropy to be unchanged after mixing. We have explicitly calculated a change in entropy and so we have a paradox. Because the particles are indistinguishable, we should not be able to tell the initial and final states apart. This is to say, we may have overcounted entropy by a factor of $N!$ (permutations of particles amongst each other). 
+
+To account for this, we set $f(N)=N!$ and use Stirling's formula to write $\log N!\approx N\log(N/e)$:$$\Large\implies S=Nk_B\left(\log\left(\frac{V}{N}\frac{1}{h^3}\left(\frac{4\pi e}{3}\frac{mE}{N}\right)^{3/2}\right)+1\right)\sim N$$We can use this to find another expression for the entropy of mixing for indistinguishable particles. Instead of a final state expressed in terms of $N_1,N_2$, we will find a state in terms of the total number of particles $N=N_1+N_2$:$$\Large
+\frac{1}{k_B}\Delta S_\text{mix}=(N_1+N_2)\log\frac{V_1+V_2}{N_1+N_2}-N_1\log\frac{V_1}{N_1}-N_2\log\frac{V_2}{N_2}=0
+$$This is what we expect, entropy should remain constant for the mixing of indistinguishable gasses. Note that from our Hamiltonian perspective, we had $H(q_i,p_i)$ for each particle and therefore we treated them as distinguishable. This lead to setting $f(N)=N!$, which we could've avoided by choosing our integration measure to be:$$\Large d\mu=\frac{1}{h^{3N}N!}\prod_idq_idp_i$$
+Defining the thermal wavelength $\lambda$ with$$\Large \frac{1}{\lambda^3}=\frac{1}{h^3}\left(\frac{4\pi}{3}\frac{mE}{N}\right)^{3/2}$$, we can write entropy as$$\Large S=Nk_B\left(\log\frac{V}{N\lambda^3}+\frac{5}{2}\right)$$, known as the Sackur-tetrode equation.
+
+# Misc calculations:
+
+We can think of chemical potential $\mu$ as the conjugate variable to $N$, characterised through the first law$$\Large dE=TdS-pdV+\mu dN$$, from which one can derive:$$\Large\begin{aligned}
+\frac{\mu}{T}&=-\frac{\partial S}{\partial N}|_{V,E}\\
+_\text{ideal gas}\implies\mu&=-\frac{S}{N}+\frac{5}{2}k_B
+\end{aligned}$$
+We can also find the unconditional PDF $p(\underline{p}_1)$ of a single particle, for $N$ particles in a box:$$\Large\begin{aligned}
+p(\underline{p}_1)&=\int d^3q_1\prod_{i=2}^Nd^3q_i\,d^3p_i\rho_{E,V,N}(q_i,p_i)\\
+\rho_{E,V,N}(q_i,p_i)&=\frac{1}{N}\delta(H(q_i,p_i)-E)
+\end{aligned}$$If particle $1$ has momentum $\underline{p}_1$, the total energy of the other particles must be $E-\frac{\underline{p}_1^2}{2m}$:$$\Large\begin{aligned}
+\implies\int\prod_{i=2}^Nd^3q_id^3p_i\delta(H(q_i,p_i)-E)&=\int\prod_{i=2}^Nd^3q_id^3p_i\delta\left(H(q_{i\geq2},p_{i\geq2})-E+\frac{\underline{p}_1^2}{2m}\right)\\
+&=\mathcal{N}\left(E-\frac{\underline{p}_1^2}{2m},V,N-1\right)\\
+\implies p(\underline{p}_1)&=V\frac{\mathcal{N}(E-\frac{\underline{p}_1^2}{2m},V,N-1)}{\mathcal{N}(E,V,N)}\\
+&=c\frac{(2mE-\underline{p_1}^2)^{3(N-1)/2}}{(2mE)^{3N/2}}\\
+&=c\left(1-\frac{\underline{p}_1^2}{2mE}\right)^{3(N-1)/2}\frac{1}{(2mE)^{3/2}}\\
+&=c\left(1-\frac{\underline{p}_1^2}{3mk_BTN}\right)^{3(N-1)/2}\frac{1}{(2mE)^{3/2}}\\
+&\to c\exp\left(-\frac{\underline{p_1}^2}{2mk_BT}\right)
+\end{aligned}$$Note that the proportionality constant $c$ can depend on $E,V,N$, this just characterises the large $N$ limit.

@@ -75,7 +75,6 @@ _{\text{assuming }\partial\text{s commute}}&=-\int_\mathcal{P}d\mu\rho\{H,\mathc
 
 # Equilibrium ensembles:
 
-
 ## Principle of equal a priori probabilties:
 Although microstates $\mu(t)=(q(t),p(t))$ are time dependent, we often find ensemble probability densities independent of time. We call such probability densities $\rho_\text{eq}$ equilibrium ensembles:$$\Large \frac{\partial \rho_\text{eq}}{\partial t}=0\iff\{\rho_\text{eq},H\}=0$$This involves an equation for every particle in the ensemble, which would be a pain in the ass to solve. Therefore we look at conserved quantities $L_a$ of the system, that will satisfy:$$\Large \{H,L_a\}=0\iff \frac{d}{dt}\langle L_a\rangle=0$$We claim that:$$\Large\rho_\text{eq}=f(H(q,p),L_a(q,p))\implies\frac{\partial \rho_\text{eq}}{\partial t}=0$$Which we prove with the calculation:$$\Large\begin{aligned}
 \frac{\partial \rho_\text{eq}}{\partial t}&=-\{\rho_\text{eq},H\}\\
