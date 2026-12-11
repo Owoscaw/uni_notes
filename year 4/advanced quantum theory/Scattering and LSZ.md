@@ -72,3 +72,4 @@ It is conventional to write$$\Large \langle \text{out}|\text{in}\rangle_\text{co
 > Divide by the symmetry factor.
 
 Pictorially, we write these rules as:![[Scattering and LSZ 2026-12-08 21.59.16.excalidraw]]
+
