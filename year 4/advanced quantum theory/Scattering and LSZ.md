@@ -63,9 +63,9 @@ To compute these resultant terms, we restrict to a class of Feynman diagrams kno
 
 
 ## Momentum-space Feynman rules:
-It is conventional to write$$\Large \langle \text{out}|\text{in}\rangle_\text{conn}=(2\pi)^4\delta^{(4)}(k_1+k_2-k_1'-k_2')\frac{1}{4\sqrt{\omega_{\underline{k}_1'}\omega_{\underline{k}_2'}\omega_{\underline{k}_1'}\omega_{\underline{k}_2'}}}i\mathcal{M}$$, where the prefactor contains terms we find via kinematics and the invariant matrix element $i\mathcal{M}$ captures dynamics. We calculate this matrix element using the momentum space Feynman rules:
+It is conventional to write$$\Large \langle \text{out}|\text{in}\rangle_\text{conn}=(2\pi)^4\delta^{(4)}(k_1+k_2-k_1'-k_2')\frac{1}{4\sqrt{\omega_{\underline{k}_1'}\omega_{\underline{k}_2'}\omega_{\underline{k}_1'}\omega_{\underline{k}_2'}}}i\mathcal{M}$$, where the prefactor contains terms we find via kinematics and the invariant matrix element $i\mathcal{M}$ captures dynamics. We often call $\mathcal{M}$ the scattering amplitude. We calculate this matrix element using the momentum space Feynman rules:
 > To compute $n\to r$ $S$-matrix elements at $\mathcal{O}(\lambda^k)$, we draw $n+r$ external lines with $k$ vertices.
-> Label each external line with an incoming/outgoing on-shell momentum and construct all inequivalent one-particle irreducible Feynman diagrams.
+> Label each external line with an incoming/outgoing on-shell momentum and construct all connected Feynman diagrams (i.e. no vacuum bubble and no sub-diagrams).
 > Assign an off-shell momentum $p$ to each internal line, writing a factor of:$$\Large \frac{-i}{p^2+m^2-i\epsilon}$$
 > For each vertex, write a factor of $-i\lambda$ and impose conservation of momentum.
 > Integrate over any internal momenta not fixed by conservation of momentum with the measure:$$\Large\int\frac{d^4p}{(2\pi)^4}$$
